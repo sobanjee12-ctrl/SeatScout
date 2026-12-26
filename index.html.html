@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SeatScout — Find your kind of space</title>
+<style>
+:root{--bg:#f7f5ef;--paper:#fffefa;--ink:#202c2a;--muted:#697671;--line:#e5e5dc;--green:#245c4b;--green2:#dcebe2;--lime:#c9e6a4;--clay:#c76c4b;--claybg:#f6e5dc;--blue:#dfe9ed;--shadow:0 15px 38px #283a2b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.45}button,input,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1160px;margin:auto;padding:24px}.nav{display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:15px;background:var(--green);color:var(--lime);display:grid;place-items:center;font-size:23px;font-weight:900}.brandname{font-weight:850;font-size:21px;letter-spacing:-.8px}.brandtag{font-size:11px;color:var(--muted);margin-top:-2px}.navright{display:flex;align-items:center;gap:9px}.locationbtn,.refreshbtn{border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--green);font-weight:800;padding:9px 12px;font-size:11px}.locationline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}.locationstatus{font-size:11px;color:var(--muted)}.refreshbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 13px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffefa}.refreshbar p{font-size:11px;color:var(--muted);margin:0}.refreshbtn{background:var(--green);color:white;border-color:var(--green)}.reportbox{margin-top:10px;padding-top:10px;border-top:1px solid #e6e2d8}.report-label{font-size:10px;color:var(--muted);font-weight:750;margin-bottom:7px}.report-buttons{display:flex;gap:5px;flex-wrap:wrap}.report-buttons button{border:1px solid var(--line);border-radius:8px;background:#fffefa;padding:6px 7px;color:var(--ink);font-size:10px;font-weight:750}.report-buttons button:hover{border-color:var(--green);background:var(--green2)}.report-action{border:1px solid var(--green);border-radius:8px;background:var(--green2);padding:7px 9px;color:var(--green);font-size:10px;font-weight:800}.zone-available{display:block;font-size:12px;font-weight:800;margin:6px 0 10px}.zone-report{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:9px}.zone-report input{width:65px;min-width:0;border:1px solid #cfd7ce;border-radius:7px;padding:6px;background:#fffefa;color:var(--ink)}.zone-report button{border:0;border-radius:7px;padding:7px 9px;background:var(--green);color:white;font-size:10px;font-weight:800}.zone-report label{font-size:10px;font-weight:700}.zone-reported{font-size:9px;color:var(--muted);font-weight:600;margin-top:5px}.availstatus[data-level="plenty"]{color:#276849}.availstatus[data-level="busy"]{color:#93621c}.availstatus[data-level="full"]{color:#a1432c}.report-meta{font-size:10px;color:var(--muted);margin-top:6px}.location-modal-actions{display:flex;gap:8px;flex-wrap:wrap}.location-modal-actions button{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 12px;font-weight:750;color:var(--green)}.tag{border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:var(--muted);font-size:11px;background:#fffefa}
+.hero{padding:54px 0 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}.kicker{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:var(--clay);font-weight:850;margin-bottom:12px}h1{font-size:clamp(37px,5vw,59px);line-height:.99;letter-spacing:-2.9px;margin:0 0 18px;max-width:570px}h1 em{font-style:normal;color:var(--green)}.hero p{color:var(--muted);font-size:15px;max-width:470px;margin:0 0 21px}.searchbox{display:flex;gap:8px;padding:7px;border:1px solid #d9ddd4;background:var(--paper);border-radius:16px;box-shadow:var(--shadow);max-width:560px}.searchicon{padding:10px 7px 10px 10px;color:var(--green);font-size:20px}.searchbox input{border:0;outline:0;min-width:0;flex:1;background:transparent;color:var(--ink);font-size:14px}.searchbox button,.primary{border:0;border-radius:11px;background:var(--green);color:white;font-weight:800;padding:12px 17px}.hint{font-size:11px;color:var(--muted);margin-top:9px}.hero-art{min-height:275px;background:var(--green);border-radius:26px;padding:20px;position:relative;overflow:hidden;color:#fff}.hero-art:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff24;border-radius:50%;right:-70px;top:-70px;box-shadow:0 0 0 30px #ffffff09,0 0 0 60px #ffffff07}.art-top{display:flex;justify-content:space-between;position:relative;z-index:1;font-size:11px;color:#d7e8dd}.art-title{font-size:24px;line-height:1.1;letter-spacing:-.8px;font-weight:800;margin-top:21px;position:relative;z-index:1;max-width:240px}.mini-map{position:absolute;left:20px;right:20px;bottom:20px;height:110px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:7px}.mini-map span{border-radius:9px;background:#d9e9df;color:#245c4b;font-size:10px;font-weight:800;padding:8px;display:flex;align-items:end}.mini-map span:nth-child(2){background:var(--lime)}.mini-map span:nth-child(4){background:#e7a78c}.mini-map span:nth-child(5){background:#e9e3d4}
+main{padding-top:14px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:15px}.sectionhead h2{font-size:23px;letter-spacing:-.8px;margin:0}.sectionhead p{font-size:12px;color:var(--muted);margin:4px 0 0}.filterbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.chip{border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:9px 13px;font-size:12px;font-weight:750;color:var(--muted)}.chip.active{background:var(--green);color:white;border-color:var(--green);box-shadow:0 0 0 2px #245c4b1c}.chip:focus-visible,.searchbox button:focus-visible,.place-actions button:focus-visible{outline:3px solid var(--clay);outline-offset:2px}.prefs{display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:#eeeee6;padding:12px 14px;border-radius:14px;margin-bottom:20px}.pref{display:flex;gap:7px;align-items:center;color:#4f5d56;font-size:12px}.pref input{accent-color:var(--green)}.pref select{border:1px solid #d8ddd3;background:var(--paper);padding:7px 9px;border-radius:9px;color:var(--ink);font-size:12px}
+.results-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.results-head strong{font-size:14px}.results-head span{font-size:11px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.place{border:1px solid var(--line);background:var(--paper);border-radius:19px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}.place-top{height:126px;padding:14px;position:relative;overflow:hidden;background:#dfe9dd}.place-top:before,.place-top:after{content:"";position:absolute;border:1px solid #245c4b33;border-radius:50%;width:150px;height:150px;right:-25px;top:-50px}.place-top:after{width:105px;height:105px;right:22px;top:15px}.place:nth-child(2) .place-top{background:#f1dfd3}.place:nth-child(3) .place-top{background:#e0e7ed}.place:nth-child(2) .place-top:before,.place:nth-child(2) .place-top:after{border-color:#b95e4030}.place:nth-child(3) .place-top:before,.place:nth-child(3) .place-top:after{border-color:#365c7530}.place-type{position:relative;z-index:1;border-radius:999px;background:#ffffffb8;padding:6px 9px;font-size:10px;font-weight:850;display:inline-block}.floor-icon{position:absolute;bottom:13px;left:14px;z-index:1;font-size:30px}.dist{position:absolute;bottom:15px;right:14px;z-index:1;font-size:11px;font-weight:800}.place-body{padding:16px;display:flex;flex-direction:column;flex:1}.place h3{font-size:17px;letter-spacing:-.4px;margin:0 0 5px}.address{font-size:11px;color:var(--muted);min-height:32px}.amenities{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.amenity{font-size:10px;border-radius:7px;padding:5px 7px;background:#f0f1e9;color:#53645a}.availability{margin-top:auto;padding:11px;border-radius:11px;background:#f4eee2}.availrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.availtitle{font-size:11px;font-weight:850}.availstatus{font-size:10px;font-weight:800;color:#93621c}.availability p{font-size:10px;color:var(--muted);margin:4px 0 0}.place-actions{display:flex;gap:7px;margin-top:12px}.place-actions button{flex:1;border-radius:10px;padding:10px 8px;font-size:11px;font-weight:800}.detailsbtn{border:1px solid var(--line);background:transparent;color:var(--ink)}.mapbtn{border:0;background:var(--green);color:white}.note{font-size:11px;color:var(--muted);line-height:1.5;margin:16px 0 0}.empty{display:none;padding:30px;text-align:center;background:var(--paper);border:1px dashed var(--line);border-radius:16px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:35px;padding:18px 0;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:11px}
+.modal{position:fixed;inset:0;background:#17221f70;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex;overflow-y:auto;align-items:flex-start}.modalbox{background:var(--paper);border-radius:20px;max-width:560px;width:100%;max-height:calc(100vh - 36px);overflow-y:auto;overscroll-behavior:contain;padding:22px;box-shadow:0 24px 80px #0003}.modalhead{display:flex;justify-content:space-between;gap:15px;align-items:start}.modalhead h3{font-size:22px;margin:0}.close{border:0;background:#eceee7;border-radius:9px;width:34px;height:34px;font-size:18px}.modalbox p{color:var(--muted);font-size:13px}.modalmap{background:#edf0e8;border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}.modalmap>div{min-width:0;overflow-wrap:anywhere}.modalmap .zone-report{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.modalmap .zone-reported{overflow-wrap:anywhere}@media(max-width:480px){.modal{padding:8px}.modalbox{max-height:calc(100vh - 16px);padding:16px}.modalmap{grid-template-columns:1fr}.capacity-total strong{font-size:21px}}.modalmap div{padding:14px 9px;border-radius:9px;background:#dcebe2;color:#245c4b;font-size:11px;font-weight:800}.modalmap div:nth-child(2){background:#f5e3c7;color:#865b1a}.modalmap div:nth-child(3){background:#dce7eb;color:#345d6d}.modalmap div:nth-child(4){background:#e9e5dc;color:#6b6254}.modalmap .zone-label{display:block;font-size:10px;letter-spacing:.3px;margin-bottom:8px}.modalmap .zone-count{font-size:23px;line-height:1.1;display:block;margin-bottom:4px}.modalmap .zone-unit{font-size:10px;font-weight:650}.capacity-total{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#e5eee5;border-radius:12px;padding:13px 15px;color:var(--green);font-weight:800}.capacity-total strong{font-size:24px}.capacity-note{font-size:11px!important;margin-top:10px!important}.sectionhead{scroll-margin-top:18px}
+.results-navigation{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.results-navigation button{border:1px solid var(--line);background:var(--paper);color:var(--green);font-size:11px;font-weight:800;border-radius:10px;padding:9px 12px}.results-navigation button:hover{background:var(--green2)}
+@media(max-width:800px){.wrap{padding:16px}.hero{grid-template-columns:1fr;padding-top:38px}.hero-art{min-height:240px}.cards{grid-template-columns:1fr 1fr}.place-top{height:105px}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.place-top{height:112px}.hero{gap:20px}.navright .tag{display:none}.sectionhead{align-items:start;flex-direction:column}.searchbox button{padding:11px 12px}.prefs{gap:12px}footer{flex-direction:column}}
+
+/* First-step onboarding */
+body.setup-mode .wrap{display:none}
+.start-page{display:none;min-height:100vh;padding:28px 18px;background:radial-gradient(circle at 90% 8%,#dcebe2 0,transparent 30%),var(--bg)}
+body.setup-mode .start-page{display:flex;align-items:center;justify-content:center}
+.start-card{width:min(900px,100%);background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,5vw,48px);box-shadow:var(--shadow)}
+.start-card h1{font-size:clamp(36px,6vw,58px);max-width:680px;margin-bottom:12px}.start-card>p{color:var(--muted);font-size:15px;max-width:650px;margin:0 0 26px}
+.start-label{display:block;font-size:12px;font-weight:850;margin:0 0 9px;color:var(--green)}
+.start-location{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}.start-location input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:11px;padding:13px;background:white;color:var(--ink)}
+.start-location button,.start-go{border:0;border-radius:11px;padding:12px 16px;background:var(--green);color:white;font-weight:800}
+.start-location .secondary{background:var(--green2);color:var(--green);border:1px solid #c8d9ce}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:22px}
+.category-choice{border:1px solid var(--line);background:#fffefa;border-radius:13px;padding:14px 12px;text-align:left;color:var(--ink);font-weight:800;min-height:78px}
+.category-choice span{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:4px}
+.category-choice.active{border-color:var(--green);background:var(--green2);box-shadow:inset 0 0 0 1px var(--green)}
+.start-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.start-status{font-size:11px;color:var(--muted)}
+@media(max-width:600px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.start-card{border-radius:20px}.start-location{flex-direction:column}.start-location input,.start-location button{width:100%}}
+</style>
+</head>
+<body class="setup-mode">
+<section class="start-page" id="startPage" aria-labelledby="startTitle">
+ <div class="start-card">
+  <div class="brand" style="margin-bottom:28px"><div class="mark">S</div><div><div class="brandname">SeatScout</div><div class="brandtag">Your space, found.</div></div></div>
+  <div class="kicker">Find a seat anywhere</div>
+  <h1 id="startTitle">Where are you looking for <em>space?</em></h1>
+  <p>Start with your location and the kind of public place you want. Then customize your search for quiet, outlets, accessibility, distance, and more.</p>
+  <label class="start-label" for="startLocation">1. Where should we look?</label>
+  <div class="start-location"><input id="startLocation" value="Buffalo Grove, IL" placeholder="City, ZIP code, or specific place" autocomplete="street-address"><button class="secondary" id="startUseLocation" type="button">⌖ Use my location</button></div>
+  <div class="start-label">2. What kind of place?</div>
+  <div class="category-grid" id="categoryChoices">
+   <button class="category-choice active" type="button" data-category="all">🌎 All public spaces<span>Show every type</span></button>
+   <button class="category-choice" type="button" data-category="library">📚 Libraries<span>Study and reading areas</span></button>
+   <button class="category-choice" type="button" data-category="airport">✈️ Airports<span>Terminals and gate areas</span></button>
+   <button class="category-choice" type="button" data-category="train">🚆 Train stations<span>Stations and waiting areas</span></button>
+   <button class="category-choice" type="button" data-category="mall">🛍️ Malls<span>Common areas and seating</span></button>
+   <button class="category-choice" type="button" data-category="foodcourt">🍴 Food courts<span>Tables and shared seating</span></button>
+   <button class="category-choice" type="button" data-category="plaza">🌳 Public plazas<span>Outdoor public spaces</span></button>
+  </div>
+  <div class="start-bottom"><span class="start-status" id="startLocationStatus" aria-live="polite">Location is optional. You can search manually instead.</span><button class="start-go" id="startExplore" type="button">Find seats →</button></div>
+ </div>
+</section>
+<div class="wrap">
+<header class="nav">
+ <div class="brand"><div class="mark">S</div><div><div class="brandname">SeatScout</div><div class="brandtag">Your space, found.</div></div></div>
+ <div class="navright"><button class="locationbtn" id="locationBtn" type="button">⌖ Use my location</button><span class="tag">Prototype · Sample data</span></div>
+</header>
+<section class="hero">
+ <div>
+  <div class="kicker">A better place to land</div>
+  <h1>Find your kind<br>of <em>space.</em></h1>
+  <p>Need a quiet corner, a table for your group, or somewhere to plug in? Discover nearby places that fit the way you want to spend your time.</p>
+  <form class="searchbox" id="searchForm"><span class="searchicon">⌕</span><input id="search" aria-label="Search location" placeholder="City, ZIP code, or place name" value="Buffalo Grove, IL"><button type="submit">Find spaces</button></form>
+  <div class="hint">Try “Arlington Heights” or search by a venue name.</div><div class="locationline"><span class="locationstatus" id="locationStatus" aria-live="polite">Location not shared. Search by city or ZIP instead.</span></div>
+ </div>
+ <div class="hero-art"><div class="art-top"><span>YOUR NEXT SPOT</span><span>01 / EXPLORE</span></div><div class="art-title">Less searching.<br>More settling in.</div><div class="mini-map"><span>QUIET ZONE</span><span>OPEN TABLES</span><span>WINDOW SEATS</span><span>GROUP SPACE</span><span>LOUNGE</span><span>POWER</span></div></div>
+</section>
+<main>
+ <div class="results-navigation"><button type="button" id="backToStart">← Change location or place type</button><button type="button" id="resetPreferences">Reset seating preferences</button></div>
+ <div class="sectionhead"><div><h2>What are you here for?</h2><p>Choose a vibe and we'll tailor the results.</p></div></div>
+ <div class="filterbar" id="purpose">
+  <button class="chip active" type="button" aria-pressed="true" data-purpose="study">📚 Study quietly</button>
+  <button class="chip" type="button" aria-pressed="false" data-purpose="group">👥 Group work</button>
+  <button class="chip" type="button" aria-pressed="false" data-purpose="casual">☕ Casual seating</button>
+  <button class="chip" type="button" aria-pressed="false" data-purpose="charging">🔌 Charge a device</button>
+ </div>
+ <div class="prefs">
+  <label class="pref"><input type="checkbox" id="quiet"> Quiet preferred</label>
+  <label class="pref"><input type="checkbox" id="outlets"> Power outlets</label>
+  <label class="pref"><input type="checkbox" id="accessible"> Step-free access</label>
+  <label class="pref">Distance <select id="distance"><option value="5">Within 5 miles</option><option value="10" selected>Within 10 miles</option><option value="25">Within 25 miles</option></select></label>
+ </div>
+ <div class="refreshbar"><p><strong>Seat reports are community-simulated.</strong> Update a venue after checking it in person.</p><button class="refreshbtn" id="updateBtn" type="button">↻ Update data</button><span class="locationstatus" id="updatedAt" aria-live="polite">Sample data initialized just now</span></div><div class="results-head"><strong id="resultTitle">Spaces for quiet study near Buffalo Grove</strong><span id="resultCount">3 places to explore</span></div>
+ <div class="cards" id="cards">
+  <article class="place" data-name="Arlington Heights Memorial Library" data-address="500 N. Dunton Ave., Arlington Heights, IL 60004" data-distance="6.2" data-type="library" data-purposes="study group charging casual" data-quiet="true" data-outlets="true" data-accessible="true">
+   <div class="place-top"><span class="place-type">PUBLIC LIBRARY</span><span class="floor-icon">▤</span><span class="dist">6.2 mi*</span></div>
+   <div class="place-body"><h3>Arlington Heights Memorial Library</h3><div class="address">500 N. Dunton Ave., Arlington Heights</div><div class="amenities"><span class="amenity">Study spaces</span><span class="amenity">Teen Hub</span><span class="amenity">Accessible</span></div><div class="availability" data-initial="busy"><div class="availrow"><span class="availtitle">Seat availability</span><span class="availstatus" data-level="busy">GETTING BUSY</span></div><p class="availability-copy">Sample status only; not a live occupancy feed.</p><div class="reportbox"><div class="report-label">See something different?</div><button class="report-action" type="button" data-action="details">Report available seats ↗</button><div class="report-meta" aria-live="polite">Sample counts · reports save in this browser</div></div></div><div class="place-actions"><button class="detailsbtn" data-action="details">Explore layout</button><button class="mapbtn" data-action="directions">Directions ↗</button></div></div>
+  </article>
+  <article class="place" data-name="Indian Trails Public Library District" data-address="355 Schoenbeck Rd., Wheeling, IL 60090" data-distance="4.5" data-type="library" data-purposes="study group charging casual" data-quiet="true" data-outlets="true" data-accessible="true">
+   <div class="place-top"><span class="place-type">PUBLIC LIBRARY</span><span class="floor-icon">▤</span><span class="dist">4.5 mi*</span></div>
+   <div class="place-body"><h3>Indian Trails Public Library District</h3><div class="address">355 Schoenbeck Rd., Wheeling</div><div class="amenities"><span class="amenity">Study areas</span><span class="amenity">Meeting rooms</span><span class="amenity">Accessible</span></div><div class="availability" data-initial="plenty"><div class="availrow"><span class="availtitle">Seat availability</span><span class="availstatus" data-level="plenty">PLENTY OF SEATS</span></div><p class="availability-copy">Sample status only; not a live occupancy feed.</p><div class="reportbox"><div class="report-label">See something different?</div><button class="report-action" type="button" data-action="details">Report available seats ↗</button><div class="report-meta" aria-live="polite">Sample counts · reports save in this browser</div></div></div><div class="place-actions"><button class="detailsbtn" data-action="details">Explore layout</button><button class="mapbtn" data-action="directions">Directions ↗</button></div></div>
+  </article>
+  <article class="place" data-name="Rolling Meadows Library" data-address="3110 Martin Ln., Rolling Meadows, IL 60008" data-distance="7.1" data-type="library" data-purposes="study group charging casual" data-quiet="true" data-outlets="true" data-accessible="true">
+   <div class="place-top"><span class="place-type">PUBLIC LIBRARY</span><span class="floor-icon">▤</span><span class="dist">7.1 mi*</span></div>
+   <div class="place-body"><h3>Rolling Meadows Library</h3><div class="address">3110 Martin Ln., Rolling Meadows</div><div class="amenities"><span class="amenity">Public computers</span><span class="amenity">Study areas</span><span class="amenity">Wi-Fi</span></div><div class="availability" data-initial="full"><div class="availrow"><span class="availtitle">Seat availability</span><span class="availstatus" data-level="full">LOOKS FULL</span></div><p class="availability-copy">Sample status only; not a live occupancy feed.</p><div class="reportbox"><div class="report-label">See something different?</div><button class="report-action" type="button" data-action="details">Report available seats ↗</button><div class="report-meta" aria-live="polite">Sample counts · reports save in this browser</div></div></div><div class="place-actions"><button class="detailsbtn" data-action="details">Explore layout</button><button class="mapbtn" data-action="directions">Directions ↗</button></div></div>
+  </article>
+
+  <article class="place" data-name="O’Hare International Airport" data-address="10000 W O’Hare Ave., Chicago, IL" data-distance="20.4" data-type="airport" data-purposes="casual charging group" data-quiet="false" data-outlets="true" data-accessible="true"><div class="place-top"><span class="place-type">AIRPORT</span><span class="floor-icon">✈</span><span class="dist">20.4 mi*</span></div><div class="place-body"><h3>O’Hare International Airport</h3><div class="address">10000 W O’Hare Ave., Chicago</div><div class="amenities"><span class="amenity">Gate seating</span><span class="amenity">Charging areas</span><span class="amenity">Accessible</span></div><div class="availability"><div class="availrow"><span class="availtitle">Seat availability</span><span class="availstatus">GETTING BUSY</span></div><p class="availability-copy">Simulated terminal seating counts.</p><div class="reportbox"><div class="report-label">See something different?</div><button class="report-action" type="button" data-action="details">Report available seats ↗</button><div class="report-meta">Sample counts · reports save in this browser</div></div></div><div class="place-actions"><button class="detailsbtn" data-action="details">Explore layout</button><button class="mapbtn" data-action="directions">Directions ↗</button></div></div></article>
+  <article class="place" data-name="Arlington Heights Metra Station" data-address="45 W Northwest Hwy., Arlington Heights, IL" data-distance="6.0" data-type="train" data-purposes="casual charging" data-quiet="false" data-outlets="false" data-accessible="true"><div class="place-top"><span class="place-type">TRAIN STATION</span><span class="floor-icon">🚆</span><span class="dist">6.0 mi*</span></div><div class="place-body"><h3>Arlington Heights Metra Station</h3><div class="address">45 W Northwest Hwy., Arlington Heights</div><div class="amenities"><span class="amenity">Waiting area</span><span class="amenity">Platform seating</span><span class="amenity">Accessible routes</span></div><div class="availability"><div class="availrow"><span class="availtitle">Seat availability</span><span class="availstatus">PLENTY OF SEATS</span></div><p class="availability-copy">Simulated waiting-area counts.</p><div class="reportbox"><div class="report-label">See something different?</div><button class="report-action" type="button" data-action="details">Report available seats ↗</button><div class="report-meta">Sample counts · reports save in this browser</div></div></div><div class="place-actions"><button class="detailsbtn" data-action="details">Explore layout</button><button class="mapbtn" data-action="directions">Directions ↗</button></div></div></article>
+  <article class="place" data-name="Mount Prospect Metra Station" data-address="13 E Northwest Hwy., Mount Prospect, IL" data-distance="4.7" data-type="train" data-purposes="casual charging" data-quiet="false" data-outlets="false" data-accessible="true"><div class="place-top"><span class="place-type">TRAIN STATION</span><span class="floor-icon">🚆</span><span class="dist">4.7 mi*</span></div><div class="place-body"><h3>Mount Prospect Metra Station</h3><div class="address">13 E Northwest Hwy., Mount Prospect</div><div class="amenities"><span class="amenity">Platform benches</span><span class="amenity">Waiting area</span><span class="amenity">Accessible routes</span></div><div class="availability"><div class="availrow"><span class="availtitle">Seat availability</span><span class="availstatus">GETTING BUSY</span></div><p class="availability-copy">Simulated station seating counts.</p><div class="reportbox"><div class="report-label">See something different?</div><button class="report-action" type="button" data-action="details">Report available seats ↗</button><div class="report-meta">Sample counts · reports save in this browser</div></div></div><div class="place-actions"><button class="detailsbtn" data-action="details">Explore layout</button><button class="mapbtn" data-action="directions">Directions ↗</button></div></div></article>
+  <article class="place" data-name="Wheeling Metra Station" data-address="400 S Milwaukee Ave., Wheeling, IL" data-distance="5.3" data-type="train" data-purposes="casual charging" data-quiet="false" data-outlets="false" data-accessible="true"><div class="place-top"><span class="place-type">TRAIN STATION</span><span class="floor-icon">🚆</span><span class="dist">5.3 mi*</span></div><div class="place-body"><h3>Wheeling Metra Station</h3><div class="address">400 S Milwaukee Ave., Wheeling</div><div class="amenities"><span class="amenity">Platform benches</span><span class="amenity">Waiting area</span><span class="amenity">Accessible routes</span></div><div class="availability"><div class="availrow"><span class="availtitle">Seat availability</span><span class="availstatus">PLENTY OF SEATS</span></div><p class="availability-copy">Simulated station seating counts.</p><div class="reportbox"><div class="report-label">See something different?</div><button class="report-action" type="button" data-action="details">Report available seats ↗</button><div class="report-meta">Sample counts · reports save in this browser</div></div></div><div class="place-actions"><button class="detailsbtn" data-action="details">Explore layout</button><button class="mapbtn" data-action="directions">Directions ↗</button></div></div></article>
+  <article class="place" data-name="Palatine Metra Station" data-address="137 W Wood St., Palatine, IL" data-distance="8.4" data-type="train" data-purposes="casual charging" data-quiet="false" data-outlets="false" data-accessible="true"><div class="place-top"><span class="place-type">TRAIN STATION</span><span class="floor-icon">🚆</span><span class="dist">8.4 mi*</span></div><div class="place-body"><h3>Palatine Metra Station</h3><div class="address">137 W Wood St., Palatine</div><div class="amenities"><span class="amenity">Platform benches</span><span class="amenity">Station waiting area</span><span class="amenity">Accessible routes</span></div><div class="availability"><div class="availrow"><span class="availtitle">Seat availability</span><span class="availstatus">GETTING BUSY</span></div><p class="availability-copy">Simulated station seating counts.</p><div class="reportbox"><div class="report-label">See something different?</div><button class="report-action" type="button" data-action="details">Report available seats ↗</button><div class="report-meta">Sample counts · reports save in this browser</div></div></div><div class="place-actions"><button class="detailsbtn" data-action="details">Explore layout</button><button class="mapbtn" data-action="directions">Directions ↗</button></div></div></article>
+  <article class="place" data-name="Woodfield Mall" data-address="5 Woodfield Mall, Schaumburg, IL" data-distance="9.8" data-type="mall" data-purposes="casual group charging" data-quiet="false" data-outlets="true" data-accessible="true"><div class="place-top"><span class="place-type">MALL</span><span class="floor-icon">▦</span><span class="dist">9.8 mi*</span></div><div class="place-body"><h3>Woodfield Mall</h3><div class="address">5 Woodfield Mall, Schaumburg</div><div class="amenities"><span class="amenity">Common-area seating</span><span class="amenity">Rest areas</span><span class="amenity">Accessible</span></div><div class="availability"><div class="availrow"><span class="availtitle">Seat availability</span><span class="availstatus">GETTING BUSY</span></div><p class="availability-copy">Simulated common-area counts.</p><div class="reportbox"><div class="report-label">See something different?</div><button class="report-action" type="button" data-action="details">Report available seats ↗</button><div class="report-meta">Sample counts · reports save in this browser</div></div></div><div class="place-actions"><button class="detailsbtn" data-action="details">Explore layout</button><button class="mapbtn" data-action="directions">Directions ↗</button></div></div></article>
+  <article class="place" data-name="Woodfield Mall Food Court" data-address="5 Woodfield Mall, Schaumburg, IL" data-distance="9.9" data-type="foodcourt" data-purposes="group casual charging" data-quiet="false" data-outlets="true" data-accessible="true"><div class="place-top"><span class="place-type">FOOD COURT</span><span class="floor-icon">🍴</span><span class="dist">9.9 mi*</span></div><div class="place-body"><h3>Woodfield Mall Food Court</h3><div class="address">5 Woodfield Mall, Schaumburg</div><div class="amenities"><span class="amenity">Shared tables</span><span class="amenity">Group seating</span><span class="amenity">Accessible</span></div><div class="availability"><div class="availrow"><span class="availtitle">Seat availability</span><span class="availstatus">GETTING BUSY</span></div><p class="availability-copy">Simulated shared-table counts.</p><div class="reportbox"><div class="report-label">See something different?</div><button class="report-action" type="button" data-action="details">Report available seats ↗</button><div class="report-meta">Sample counts · reports save in this browser</div></div></div><div class="place-actions"><button class="detailsbtn" data-action="details">Explore layout</button><button class="mapbtn" data-action="directions">Directions ↗</button></div></div></article>
+  <article class="place" data-name="Downtown Arlington Heights Public Plaza" data-address="Downtown Arlington Heights, IL" data-distance="6.1" data-type="plaza" data-purposes="casual group" data-quiet="true" data-outlets="false" data-accessible="true"><div class="place-top"><span class="place-type">PUBLIC PLAZA</span><span class="floor-icon">🌳</span><span class="dist">6.1 mi*</span></div><div class="place-body"><h3>Downtown Arlington Heights Public Plaza</h3><div class="address">Downtown Arlington Heights</div><div class="amenities"><span class="amenity">Outdoor seating</span><span class="amenity">Open-air space</span><span class="amenity">Public area</span></div><div class="availability"><div class="availrow"><span class="availtitle">Seat availability</span><span class="availstatus">PLENTY OF SEATS</span></div><p class="availability-copy">Simulated outdoor-seat counts.</p><div class="reportbox"><div class="report-label">See something different?</div><button class="report-action" type="button" data-action="details">Report available seats ↗</button><div class="report-meta">Sample counts · reports save in this browser</div></div></div><div class="place-actions"><button class="detailsbtn" data-action="details">Explore layout</button><button class="mapbtn" data-action="directions">Directions ↗</button></div></div></article>
+ </div>
+ <div class="empty" id="empty">No places match those filters. Try expanding your distance or changing your preferences.</div>
+ <p class="note">*Distances are illustrative estimates from a sample starting point, not live GPS calculations. Some sample locations and zone layouts are examples to demonstrate the concept; verify venue details before visiting. Seat counts are simulated sample data. Reports persist in this browser and remain the latest reading after updates, but are not shared across devices or connected to library systems. Distances become GPS-based only if location access is granted.</p>
+</main>
+<footer><span><strong>SeatScout</strong> · Find your kind of space.</span><span>Concept prototype · Not affiliated with listed venues.</span></footer>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><div class="modalhead"><div><div class="kicker">Venue preview</div><h3 id="modalTitle">Library layout</h3></div><button class="close" id="closeModal" aria-label="Close">×</button></div><p id="modalAddress"></p><div class="capacity-total"><span>Seats currently available</span><strong id="capacityTotal">42 / 74</strong></div><p class="capacity-note">These are simulated demo counts. Enter the number of seats you can currently see in a zone, then submit your report. The most recent visitor report stays in place when you press Update data.</p><div class="modalmap" id="modalmap"></div><p class="capacity-note">Sample capacities are illustrative, not verified venue seating counts. This is a conceptual zone map, not the library's actual floor plan.</p></div></div>
+<script>
+const selectedPurposes = new Set();
+const purposeNames={study:"quiet study",group:"group work",casual:"casual seating",charging:"a place to charge a device"};
+const cards=[...document.querySelectorAll(".place")];
+const searchInput=document.getElementById("search");
+const distanceSelect=document.getElementById("distance");
+const sectionHeading=document.querySelector(".sectionhead");
+const modal=document.getElementById("modal");
+const sampleLayouts={
+ "Arlington Heights Memorial Library":[["Quiet study",18],["Group tables",20],["Computer area",12],["Lounge / reading",24]],
+ "Indian Trails Public Library District":[["Quiet study",16],["Group tables",24],["Computer area",10],["Lounge / reading",18]],
+ "Rolling Meadows Library":[["Quiet study",14],["Group tables",16],["Computer area",12],["Lounge / reading",20]],
+ "O’Hare International Airport":[["Gate seating",30],["Charging seats",16],["Quiet waiting zone",12],["Family / lounge area",18]],
+ "Arlington Heights Metra Station":[["Waiting room",12],["Platform benches",20],["Accessible seating",6]],
+ "Mount Prospect Metra Station":[["Waiting area",10],["Platform benches",16],["Accessible seating",6]],
+ "Wheeling Metra Station":[["Waiting area",8],["Platform benches",14],["Accessible seating",6]],
+ "Palatine Metra Station":[["Waiting area",12],["Platform benches",18],["Accessible seating",6]],
+ "Woodfield Mall":[["Atrium seating",24],["Rest area",18],["Window seats",14],["Common tables",20]],
+ "Woodfield Mall Food Court":[["Shared tables",32],["Booth seating",16],["Counter seats",12]],
+ "Downtown Arlington Heights Public Plaza":[["Benches",18],["Cafe-style tables",16],["Garden seating",12]]
+};
+const statusDetails={plenty:{label:"PLENTY OF SEATS"},busy:{label:"GETTING BUSY"},full:{label:"LOOKS FULL"}};
+const STORAGE_KEY="seatscout-demo-occupancy-v1";
+const seedAvailability={
+ "Arlington Heights Memorial Library":[12,12,6,16],
+ "Indian Trails Public Library District":[10,15,4,12],
+ "Rolling Meadows Library":[6,5,4,8],
+ "O’Hare International Airport":[18,9,7,12],
+ "Arlington Heights Metra Station":[7,12,4],
+ "Mount Prospect Metra Station":[5,9,3],
+ "Wheeling Metra Station":[5,10,4],
+ "Palatine Metra Station":[6,11,3],
+ "Woodfield Mall":[14,10,8,12],
+ "Woodfield Mall Food Court":[18,8,6],
+ "Downtown Arlington Heights Public Plaza":[12,9,7]
+};
+let occupancy=loadOccupancy();
+let activeVenue="";
+let updateCount=0;
+function loadOccupancy(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+  if(saved&&typeof saved==="object")return saved;
+ }catch(e){}
+ const initial={};
+ Object.entries(sampleLayouts).forEach(([venue,zones])=>{
+  initial[venue]=zones.map(([label,capacity],i)=>({available:Math.min(capacity,(seedAvailability[venue]||[])[i]??Math.round(capacity*.6)),reportedAt:null,source:"sample"}));
+ });
+ return initial;
+}
+function saveOccupancy(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(occupancy));}catch(e){}}
+function timeLabel(){return new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});}
+function getZoneData(venue,index){
+ const zones=sampleLayouts[venue]||[];
+ if(!occupancy[venue])occupancy[venue]=zones.map(([label,capacity],i)=>({available:Math.round(capacity*.6),reportedAt:null,source:"sample"}));
+ if(!occupancy[venue][index])occupancy[venue][index]={available:0,reportedAt:null,source:"sample"};
+ return occupancy[venue][index];
+}
+function venueTotals(venue){
+ const zones=sampleLayouts[venue]||[];
+ return zones.reduce((acc,[label,capacity],i)=>{const d=getZoneData(venue,i);acc.available+=Math.max(0,Math.min(capacity,Number(d.available)||0));acc.capacity+=capacity;return acc;},{available:0,capacity:0});
+}
+function statusFor(available,capacity){const ratio=capacity?available/capacity:0;return ratio>=.55?"plenty":ratio>=.2?"busy":"full";}
+function renderCardAvailability(card){
+ const venue=card.dataset.name,total=venueTotals(venue),level=statusFor(total.available,total.capacity);
+ const box=card.querySelector(".availability"),status=box.querySelector(".availstatus"),copy=box.querySelector(".availability-copy"),meta=box.querySelector(".report-meta");
+ status.dataset.level=level;status.textContent=statusDetails[level].label;
+ copy.textContent=total.available+" / "+total.capacity+" seats available · "+(level==="plenty"?"Plenty of room":level==="busy"?"Some seats available":"Limited seats reported");
+ const latest=(occupancy[venue]||[]).filter(z=>z&&z.reportedAt).sort((a,b)=>b.reportedAt-a.reportedAt)[0];
+ meta.textContent=latest?"Latest visitor report · "+new Date(latest.reportedAt).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"Simulated sample data · update to refresh";
+}
+function renderAllAvailability(){cards.forEach(renderCardAvailability);}
+function distanceMiles(a,b){const rad=n=>n*Math.PI/180;const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);const x=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 3958.8*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+function updateDistances(){
+ if(!userCoordinates)return;
+ cards.forEach(card=>{const coords=venueCoordinates[card.dataset.name];if(!coords)return;const miles=distanceMiles(userCoordinates,coords);card.dataset.distance=miles.toFixed(2);const label=card.querySelector(".dist");if(label)label.textContent=miles.toFixed(1)+" mi";});
+ cards.sort((a,b)=>Number(a.dataset.distance)-Number(b.dataset.distance)).forEach(card=>document.getElementById("cards").appendChild(card));
+}
+const venueCoordinates={
+ "Arlington Heights Memorial Library":{lat:42.0834,lon:-87.9828},
+ "Indian Trails Public Library District":{lat:42.1398,lon:-87.9322},
+ "Rolling Meadows Library":{lat:42.0842,lon:-88.0144},
+ "O’Hare International Airport":{lat:41.9742,lon:-87.9073},
+ "Arlington Heights Metra Station":{lat:42.0839,lon:-87.9828},
+ "Mount Prospect Metra Station":{lat:42.0642,lon:-87.9373},
+ "Wheeling Metra Station":{lat:42.1397,lon:-87.9239},
+ "Palatine Metra Station":{lat:42.1103,lon:-88.0356},
+ "Woodfield Mall":{lat:42.0464,lon:-88.0365},
+ "Woodfield Mall Food Court":{lat:42.0464,lon:-88.0365},
+ "Downtown Arlington Heights Public Plaza":{lat:42.0812,lon:-87.9806}
+};
+let userCoordinates=null;
+function timeLabel(){return new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});}
+function setAvailability(card,level,metaText){
+ const box=card.querySelector(".availability"),status=box.querySelector(".availstatus"),copy=box.querySelector(".availability-copy"),meta=box.querySelector(".report-meta");
+ status.dataset.level=level;status.textContent=statusDetails[level].label;copy.textContent=statusDetails[level].copy;meta.textContent=metaText;
+}
+function distanceMiles(a,b){const rad=n=>n*Math.PI/180;const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);const x=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 3958.8*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+function updateDistances(){
+ if(!userCoordinates)return;
+ cards.forEach(card=>{const coords=venueCoordinates[card.dataset.name];if(!coords)return;const miles=distanceMiles(userCoordinates,coords);card.dataset.distance=miles.toFixed(2);const label=card.querySelector(".dist");if(label)label.textContent=miles.toFixed(1)+" mi";});
+ cards.sort((a,b)=>Number(a.dataset.distance)-Number(b.dataset.distance)).forEach(card=>document.getElementById("cards").appendChild(card));
+}
+document.getElementById("updateBtn").addEventListener("click",()=>{
+ updateCount++;
+ Object.entries(sampleLayouts).forEach(([venue,zones])=>zones.forEach(([label,capacity],i)=>{
+  const d=getZoneData(venue,i);
+  // The first demo refresh visibly changes Arlington's quiet-study count from 12/18 to 5/18.
+  // Subsequent refreshes simulate changing occupancy only when there is no visitor report.
+  if(d.reportedAt)return;
+  if(venue==="Arlington Heights Memorial Library"&&i===0&&updateCount===1){d.available=5;return;}
+  const shift=((updateCount+i+(venue.length%4))%3)-1;
+  const next=Number(d.available)+shift* Math.max(2,Math.round(capacity*.18));
+  d.available=Math.max(0,Math.min(capacity,next));
+ }));
+ saveOccupancy();renderAllAvailability();renderActiveModal();
+ document.getElementById("updatedAt").textContent="Demo data updated at "+timeLabel()+" · latest visitor reports preserved";
+});
+function applyFilters(){
+ const q=searchInput.value.trim().toLowerCase();
+ const quiet=document.getElementById("quiet").checked,outlets=document.getElementById("outlets").checked,accessible=document.getElementById("accessible").checked,dist=Number(distanceSelect.value);
+ let shown=0;
+ cards.forEach(card=>{
+  const text=(card.dataset.name+" "+card.dataset.address+" "+card.dataset.type).toLowerCase();
+  const matchesText=!q||text.includes(q)||q.includes("buffalo grove")||q.includes("ild09")||q.includes("il-09")||q.includes("illinois");
+  const cardPurposes=card.dataset.purposes.split(" ");
+  const matchesPurpose=selectedPurposes.size===0||[...selectedPurposes].some(p=>cardPurposes.includes(p));
+  const matchesQuiet=!quiet||card.dataset.quiet==="true";
+  const matchesOutlets=!outlets||card.dataset.outlets==="true";
+  const matchesAccess=!accessible||card.dataset.accessible==="true";
+  const matchesDistance=Number(card.dataset.distance)<=dist;
+  const matchesCategory=selectedCategory==="all"||card.dataset.type===selectedCategory;
+  const show=matchesText&&matchesPurpose&&matchesQuiet&&matchesOutlets&&matchesAccess&&matchesDistance&&matchesCategory;
+  card.style.display=show?"flex":"none";if(show)shown++;
+ });
+ const categoryLabel={all:"public spaces",library:"libraries",airport:"airports",train:"train stations",mall:"malls",foodcourt:"food courts",plaza:"public plazas"}[selectedCategory]||"public spaces";
+ document.getElementById("resultTitle").textContent="Spaces for "+([...selectedPurposes].map(p=>purposeNames[p]).join(" + ")||"your preferences")+" · "+categoryLabel+(q?" near "+searchInput.value.trim():" nearby");
+ document.getElementById("resultCount").textContent=shown+" "+(shown===1?"place":"places")+" to explore · nearest first";
+ document.getElementById("empty").style.display=shown?"none":"block";
+}
+// Keep results in ascending order using the prototype's illustrative distances.
+cards.sort((a,b)=>Number(a.dataset.distance)-Number(b.dataset.distance)).forEach(card=>document.getElementById("cards").appendChild(card));
+cards.forEach(card=>{const dist=Number(card.dataset.distance);const label=card.querySelector(".dist");if(label)label.textContent=dist.toFixed(1)+" mi*";});
+document.querySelectorAll("#purpose .chip").forEach(btn=>btn.addEventListener("click",()=>{
+ const key=btn.dataset.purpose;
+ if(selectedPurposes.has(key)){selectedPurposes.delete(key);}else{selectedPurposes.add(key);}
+ btn.classList.toggle("active",selectedPurposes.has(key));
+ btn.setAttribute("aria-pressed",String(selectedPurposes.has(key)));
+ applyFilters();
+}));
+["quiet","outlets","accessible","distance"].forEach(id=>document.getElementById(id).addEventListener("change",applyFilters));
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();applyFilters();sectionHeading.scrollIntoView({behavior:"smooth",block:"start"});});
+searchInput.addEventListener("input",applyFilters);
+function renderActiveModal(){
+ if(!activeVenue||!modal.classList.contains("open"))return;
+ const zones=sampleLayouts[activeVenue]||[];
+ const total=venueTotals(activeVenue);
+ document.getElementById("capacityTotal").textContent=total.available+" / "+total.capacity;
+ const zoneRoot=document.getElementById("modalmap");zoneRoot.replaceChildren();
+ zones.forEach(([zone,capacity],i)=>{
+  const data=getZoneData(activeVenue,i),item=document.createElement("div");
+  const label=document.createElement("span");label.className="zone-label";label.textContent=zone.toUpperCase();
+  const number=document.createElement("strong");number.className="zone-count";number.textContent=capacity;
+  const unit=document.createElement("span");unit.className="zone-unit";unit.textContent="total sample seats";
+  const available=document.createElement("span");available.className="zone-available";available.textContent=data.available+" / "+capacity+" available";
+  const form=document.createElement("div");form.className="zone-report";
+  const labelInput=document.createElement("label");labelInput.textContent="I see";
+  const input=document.createElement("input");input.type="number";input.min="0";input.max=String(capacity);input.step="1";input.value=String(data.available);input.setAttribute("aria-label","Estimated available seats in "+zone);input.dataset.zoneInput=String(i);
+  const suffix=document.createElement("span");suffix.className="zone-unit";suffix.textContent="/ "+capacity;
+  const submit=document.createElement("button");submit.type="button";submit.textContent="Submit report";submit.dataset.submitZone=String(i);
+  form.append(labelInput,input,suffix,submit);
+  const reported=document.createElement("div");reported.className="zone-reported";reported.textContent=data.reportedAt?"Latest visitor estimate · "+new Date(data.reportedAt).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"Simulated sample reading";
+  item.append(label,number,unit,available,form,reported);zoneRoot.appendChild(item);
+ });
+ renderAllAvailability();
+}
+cards.forEach(card=>card.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{
+ if(btn.dataset.action==="directions"){window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(card.dataset.name+" "+card.dataset.address),"_blank","noopener,noreferrer");return;}
+ activeVenue=card.dataset.name;
+ document.getElementById("modalTitle").textContent=activeVenue;
+ document.getElementById("modalAddress").textContent=card.dataset.address;
+ modal.classList.add("open");renderActiveModal();document.getElementById("closeModal").focus();
+})));
+document.getElementById("modalmap").addEventListener("click",e=>{
+ const submit=e.target.closest("[data-submit-zone]");if(!submit)return;
+ const index=Number(submit.dataset.submitZone),zone=(sampleLayouts[activeVenue]||[])[index],input=document.querySelector('[data-zone-input="'+index+'"]');
+ if(!zone||!input)return;
+ const capacity=zone[1],value=Number(input.value);
+ if(input.value.trim()===""||!Number.isInteger(value)||value<0||value>capacity){input.setCustomValidity("Enter a whole number from 0 to "+capacity+".");input.reportValidity();input.setCustomValidity("");return;}
+ const data=getZoneData(activeVenue,index);data.available=value;data.reportedAt=Date.now();data.source="visitor";
+ saveOccupancy();renderActiveModal();
+ document.getElementById("updatedAt").textContent="Visitor report saved at "+timeLabel()+" · future updates will keep this latest estimate";
+});
+function closeModal(){modal.classList.remove("open");}
+document.getElementById("closeModal").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+
+let selectedCategory="all";
+document.querySelectorAll(".category-choice").forEach(btn=>btn.addEventListener("click",()=>{
+ selectedCategory=btn.dataset.category;
+ syncCategoryChoices();
+}));
+function requestLocation(statusElement){
+ if(!navigator.geolocation){statusElement.textContent="Location isn't supported in this preview. Enter a city or ZIP code to continue.";return;}
+ statusElement.textContent="Requesting location permission…";
+ navigator.geolocation.getCurrentPosition(pos=>{
+  userCoordinates={lat:pos.coords.latitude,lon:pos.coords.longitude};updateDistances();
+  searchInput.value="";
+  if(document.getElementById("startLocation"))document.getElementById("startLocation").value="Using my location";
+  const reverseHint="Location enabled. Nearby distances are approximate.";
+  statusElement.textContent=reverseHint;
+  document.getElementById("locationStatus").textContent=reverseHint;
+ },err=>{
+  statusElement.textContent=err.code===1?"Location permission was denied. Enter a city or ZIP code instead.":err.code===3?"Location request timed out. Try again or enter a city/ZIP.":"Could not determine location here. Enter a city or ZIP to continue.";
+ });
+}
+document.getElementById("startUseLocation").addEventListener("click",()=>requestLocation(document.getElementById("startLocationStatus")));
+function syncCategoryChoices(){
+ document.querySelectorAll(".category-choice").forEach(btn=>{const active=btn.dataset.category===selectedCategory;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));});
+}
+document.getElementById("startExplore").addEventListener("click",()=>{
+ const place=document.getElementById("startLocation").value.trim();
+ if(place && place!=="Using my location")searchInput.value=place;
+ else if(place==="Using my location")searchInput.value="";
+ // Let users browse a category first; preferences are optional refinements, not hidden defaults.
+ selectedPurposes.clear();document.querySelectorAll("#purpose .chip").forEach(btn=>{btn.classList.remove("active");btn.setAttribute("aria-pressed","false");});
+ document.getElementById("quiet").checked=false;document.getElementById("outlets").checked=false;document.getElementById("accessible").checked=false;distanceSelect.value="25";
+ document.body.classList.remove("setup-mode");
+ syncCategoryChoices();applyFilters();
+ document.querySelector("main").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("backToStart").addEventListener("click",()=>{
+ document.getElementById("startLocation").value=searchInput.value||document.getElementById("startLocation").value;
+ syncCategoryChoices();document.body.classList.add("setup-mode");window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("resetPreferences").addEventListener("click",()=>{
+ selectedPurposes.clear();document.querySelectorAll("#purpose .chip").forEach(btn=>{btn.classList.remove("active");btn.setAttribute("aria-pressed","false");});
+ document.getElementById("quiet").checked=false;document.getElementById("outlets").checked=false;document.getElementById("accessible").checked=false;distanceSelect.value="25";applyFilters();
+});
+// Keep the header location control useful after onboarding as well.
+document.getElementById("locationBtn").addEventListener("click",()=>requestLocation(document.getElementById("locationStatus")));
+renderAllAvailability();saveOccupancy();applyFilters();
+</script>
+</body></html>
